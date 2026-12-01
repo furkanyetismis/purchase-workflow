@@ -21,7 +21,7 @@ class PurchaseOrderLine(models.Model):
                 date=self.order_id.date_order
                 and self.order_id.date_order.date()
                 or fields.Date.context_today(self),
-                uom_id=self.product_uom,
+                uom_id=self.product_uom_id,
                 params=self._get_select_sellers_params(),
             )
             if self.product_id
@@ -63,7 +63,7 @@ class PurchaseOrderLine(models.Model):
                     date=line.order_id.date_order
                     and line.order_id.date_order.date()
                     or fields.Date.context_today(self),
-                    uom_id=line.product_uom,
+                    uom_id=line.product_uom_id,
                     params=line._get_select_sellers_params(),
                 )
                 if line.product_id
